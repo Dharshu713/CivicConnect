@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicConnect | Better Cities Begin Together</title>
+
+    <meta name="description"
+          content="Report and track neighbourhood civic issues with CivicConnect.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+    Your neighbourhood. Your voice. A better tomorrow.
+</div>
+
+<!-- NAVIGATION -->
+<header class="site-header">
+
+    <a class="brand" href="#home">
+        <span class="brand-mark">C<span>+</span></span>
+        <span>Civic<span class="brand-light">Connect</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">
+        ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#issues">Explore Issues</a>
+        <a href="#report">Report Issue</a>
+        <a href="#departments">Departments</a>
+        <a href="#dashboard">Dashboard</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="btn btn-ghost" id="loginOpen">
+            Log in
+        </button>
+
+        <a class="btn btn-dark btn-small" href="#report">
+            Report an issue ↗
+        </a>
+    </div>
+
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero section-wrap" id="home">
+
+    <div class="hero-copy reveal">
+
+        <div class="eyebrow">
+            CIVIC ACTION, CONNECTED
+        </div>
+
+        <h1>
+            Small reports.<br>
+            <span>Big change.</span>
+        </h1>
+
+        <p class="hero-lead">
+            A cleaner, safer and better-connected neighbourhood
+            starts with one simple action. Report local issues
+            and follow the progress — all in one place.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#report" class="btn btn-primary">
+                Report a problem ↗
+            </a>
+
+            <a href="#issues" class="text-link">
+                Explore reported issues →
+            </a>
+
+        </div>
+
+        <div class="hero-proof">
+            <p>
+                <strong>Community-powered</strong><br>
+                <small>Every voice can make a difference.</small>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="hero-visual reveal">
+
+        <div class="visual-glow"></div>
+
+        <div class="city-card">
+
+            <div class="city-card-top">
+                <span class="live-label">
+                    COMMUNITY PULSE
+                </span>
+                <span>•••</span>
+            </div>
+
+            <div class="city-illustration">
+
+                <div class="sun"></div>
+
+                <div class="building b1"></div>
+                <div class="building b2"></div>
+                <div class="building b3"></div>
+                <div class="building b4"></div>
+
+                <div class="tree tree-a"></div>
+                <div class="tree tree-b"></div>
+
+                <div class="road"></div>
+
+                <div class="map-pin pin-a">!</div>
+                <div class="map-pin pin-b">✓</div>
+
+            </div>
+
+            <div class="city-card-bottom">
+                <div>
+                    <small>LOCAL IMPACT</small>
+                    <strong>One community, moving forward.</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATISTICS DASHBOARD -->
+<section class="stats-strip" id="dashboard">
+
+    <div class="section-wrap stats-grid">
+
+        <div class="stats-intro">
+            <span class="eyebrow">COMMUNITY SNAPSHOT</span>
+            <h2>Progress you can keep track of.</h2>
+        </div>
+
+        <div class="stat">
+            <strong id="totalCount">128</strong>
+            <span>Total reports</span>
+        </div>
+
+        <div class="stat">
+            <strong id="resolvedCount">86</strong>
+            <span>Resolved issues</span>
+        </div>
+
+        <div class="stat">
+            <strong id="progressCount">32</strong>
+            <span>In progress</span>
+        </div>
+
+        <div class="stat">
+            <strong id="openCount">10</strong>
+            <span>Open reports</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REPORT FORM -->
+<section class="section-wrap section-pad" id="report">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">MAKE YOUR VOICE COUNT</span>
+
+            <h2>
+                See a problem?<br>
+                <span>Let's fix it together.</span>
+            </h2>
+        </div>
+
+        <p>
+            Share the details and help the right department
+            understand what needs attention.
+        </p>
+    </div>
+
+    <div class="report-layout">
+
+        <form class="report-form" id="complaintForm">
+
+            <div class="form-top">
+                <div>
+                    <span class="step-label">NEW SUBMISSION / 01</span>
+                    <h3>Report a civic issue</h3>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <label class="field full">
+                    Issue title *
+                    <input
+                        type="text"
+                        id="issueTitle"
+                        placeholder="Enter issue title"
+                        required>
+                </label>
+
+                <label class="field">
+                    Issue category *
+
+                    <select id="issueCategory" required>
+                        <option value="">Select category</option>
+                        <option>Road damage</option>
+                        <option>Garbage overflow</option>
+                        <option>Streetlight</option>
+                        <option>Drainage</option>
+                        <option>Water supply</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Priority
+
+                    <select id="issuePriority">
+                        <option>Normal</option>
+                        <option>High</option>
+                        <option>Urgent</option>
+                    </select>
+                </label>
+
+                <label class="field full">
+                    Location *
+
+                    <input
+                        type="text"
+                        id="issueLocation"
+                        placeholder="Enter street or location"
+                        required>
+                </label>
+
+                <label class="field full">
+                    Description *
+
+                    <textarea
+                        id="issueDescription"
+                        rows="4"
+                        placeholder="Describe the civic issue..."
+                        required></textarea>
+                </label>
+
+                <label class="field full">
+                    Upload photo (optional)
+
+                    <span class="upload-box">
+                        <input
+                            type="file"
+                            id="issuePhoto"
+                            accept="image/*">
+
+                        <strong>＋ Choose an image</strong>
+                        <small>JPG or PNG</small>
+
+                        <span id="fileName"></span>
+                    </span>
+                </label>
+
+            </div>
+
+            <div class="form-footer">
+
+                <span>Demo submission · Stored in this browser</span>
+
+                <button class="btn btn-primary" type="submit">
+                    Submit report ↗
+                </button>
+
+            </div>
+
+            <p class="form-message" id="formMessage"></p>
+
+        </form>
+
+        <aside class="report-aside">
+
+            <div class="aside-card dark-card">
+
+                <span class="aside-kicker">HOW IT WORKS</span>
+
+                <h3>From report to resolution.</h3>
+
+                <div class="process-step">
+                    <span>01</span>
+                    <div>
+                        <strong>Raise a report</strong>
+                        <small>Tell us what is happening.</small>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <span>02</span>
+                    <div>
+                        <strong>Get it reviewed</strong>
+                        <small>The relevant team reviews the details.</small>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <span>03</span>
+                    <div>
+                        <strong>Track progress</strong>
+                        <small>Follow the issue status.</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<!-- COMPLAINT LIST -->
+<section class="issues-section section-pad" id="issues">
+
+    <div class="section-wrap">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">COMMUNITY ISSUE BOARD</span>
+
+                <h2>
+                    What's happening<br>
+                    <span>around you?</span>
+                </h2>
+            </div>
+
+            <p>
+                Browse community reports and track their status.
+            </p>
+        </div>
+
+        <div class="issue-toolbar">
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search issues or locations...">
+            </div>
+
+            <select id="statusFilter">
+                <option value="All">All statuses</option>
+                <option>Open</option>
+                <option>In progress</option>
+                <option>Resolved</option>
+            </select>
+
+            <select id="categoryFilter">
+                <option value="All">All categories</option>
+                <option>Road damage</option>
+                <option>Garbage overflow</option>
+                <option>Streetlight</option>
+                <option>Drainage</option>
+                <option>Water supply</option>
+                <option>Other</option>
+            </select>
+
+        </div>
+
+        <div class="issue-grid" id="issueGrid">
+
+            <!-- Sample complaint 1 -->
+            <article class="issue-card">
+
+                <div class="issue-card-head">
+                    <span class="category-tag road">ROAD DAMAGE</span>
+                    <span class="status-tag progress">In progress</span>
+                </div>
+
+                <h3>Pothole near the main bus stop</h3>
+
+                <p class="issue-location">
+                    Green Park Road · Ward 04
+                </p>
+
+                <p class="issue-desc">
+                    A damaged road section needs attention.
+                </p>
+
+                <div class="issue-meta">
+                    <span>CC-1024</span>
+                    <span>2 days ago</span>
+                </div>
+
+            </article>
+
+            <!-- Sample complaint 2 -->
+            <article class="issue-card">
+
+                <div class="issue-card-head">
+                    <span class="category-tag waste">GARBAGE</span>
+                    <span class="status-tag open">Open</span>
+                </div>
+
+                <h3>Overflowing bin near market</h3>
+
+                <p class="issue-location">
+                    Market Street · Ward 02
+                </p>
+
+                <p class="issue-desc">
+                    Public garbage bin requires collection.
+                </p>
+
+                <div class="issue-meta">
+                    <span>CC-1023</span>
+                    <span>1 day ago</span>
+                </div>
+
+            </article>
+
+            <!-- Sample complaint 3 -->
+            <article class="issue-card">
+
+                <div class="issue-card-head">
+                    <span class="category-tag light">STREETLIGHT</span>
+                    <span class="status-tag resolved">Resolved</span>
+                </div>
+
+                <h3>Streetlight restored near school</h3>
+
+                <p class="issue-location">
+                    Lake View Lane · Ward 06
+                </p>
+
+                <p class="issue-desc">
+                    The streetlight issue has been resolved.
+                </p>
+
+                <div class="issue-meta">
+                    <span>CC-1022</span>
+                    <span>4 days ago</span>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+            No matching reports found.
+        </div>
+
+        <div class="center-action">
+            <button class="btn btn-outline" id="clearFilters">
+                Clear filters ↻
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MAP SECTION -->
+<section class="section-wrap section-pad map-section" id="map">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">ISSUES AT A GLANCE</span>
+
+            <h2>
+                Know your<br>
+                <span>neighbourhood.</span>
+            </h2>
+        </div>
+
+        <p>
+            Explore a visual sample of reported community issues.
+        </p>
+
+    </div>
+
+    <div class="map-panel">
+
+        <div class="map-top">
+            <div>
+                <strong>Community issue map</strong>
+                <small>Illustrative demo map · Not live GPS data</small>
+            </div>
+        </div>
+
+        <div class="mock-map">
+
+            <div class="map-block block-1"></div>
+            <div class="map-block block-2"></div>
+            <div class="map-block block-3"></div>
+            <div class="map-block block-4"></div>
+
+            <div class="map-road road-h"></div>
+            <div class="map-road road-v"></div>
+
+            <span class="map-area area-a">GREEN PARK</span>
+            <span class="map-area area-b">MARKET DISTRICT</span>
+            <span class="map-area area-c">LAKE VIEW</span>
+
+            <button class="map-marker marker-one">!</button>
+            <button class="map-marker marker-two">!</button>
+            <button class="map-marker marker-three">✓</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="departments-section section-pad" id="departments">
+
+    <div class="section-wrap">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">THE RIGHT TEAM FOR THE JOB</span>
+
+                <h2>
+                    Connected to<br>
+                    <span>local action.</span>
+                </h2>
+            </div>
+
+            <p>
+                Different civic concerns may need different
+                service departments.
+            </p>
+
+        </div>
+
+        <div class="department-grid">
+
+            <article class="department-card">
+
+                <span class="dept-icon">⌁</span>
+
+                <span class="dept-number">
+                    01 / INFRASTRUCTURE
+                </span>
+
+                <h3>Roads & Public Works</h3>
+
+                <p>
+                    Road damage, potholes and public infrastructure.
+                </p>
+
+                <a href="#report" class="dept-link"
+                   data-category="Road damage">
+                    Report road issue ↗
+                </a>
+
+            </article>
+
+            <article class="department-card">
+
+                <span class="dept-icon">♻</span>
+
+                <span class="dept-number">
+                    02 / SANITATION
+                </span>
+
+                <h3>Waste Management</h3>
+
+                <p>
+                    Garbage collection and neighbourhood cleanliness.
+                </p>
+
+                <a href="#report" class="dept-link"
+                   data-category="Garbage overflow">
+                    Report waste issue ↗
+                </a>
+
+            </article>
+
+            <article class="department-card">
+
+                <span class="dept-icon">☼</span>
+
+                <span class="dept-number">
+                    03 / PUBLIC UTILITIES
+                </span>
+
+                <h3>Street Lighting</h3>
+
+                <p>
+                    Non-functional streetlights and lighting concerns.
+                </p>
+
+                <a href="#report" class="dept-link"
+                   data-category="Streetlight">
+                    Report lighting issue ↗
+                </a>
+
+            </article>
+
+            <article class="department-card">
+
+                <span class="dept-icon">≈</span>
+
+                <span class="dept-number">
+                    04 / WATER & DRAINAGE
+                </span>
+
+                <h3>Water & Drainage</h3>
+
+                <p>
+                    Drainage blockages and waterlogging concerns.
+                </p>
+
+                <a href="#report" class="dept-link"
+                   data-category="Drainage">
+                    Report drainage issue ↗
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta-section section-wrap">
+
+    <div class="cta-inner">
+
+        <div>
+            <span class="eyebrow">YOUR COMMUNITY NEEDS YOU</span>
+
+            <h2>
+                Notice it. Report it.<br>
+                <span>Improve it.</span>
+            </h2>
+
+            <p>
+                One thoughtful report can improve your neighbourhood.
+            </p>
+        </div>
+
+        <a href="#report" class="btn btn-white">
+            Make a report ↗
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="section-wrap footer-main">
+
+        <div class="footer-brand">
+
+            <a class="brand" href="#home">
+                <span class="brand-mark">C<span>+</span></span>
+                <span>Civic<span class="brand-light">Connect</span></span>
+            </a>
+
+            <p>
+                Bringing communities and civic action closer,
+                one report at a time.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <div>
+                <strong>Explore</strong>
+                <a href="#issues">Issue board</a>
+                <a href="#map">Community map</a>
+                <a href="#dashboard">Dashboard</a>
+            </div>
+
+            <div>
+                <strong>Get involved</strong>
+                <a href="#report">Report an issue</a>
+                <a href="#departments">Departments</a>
+                <button id="adminOpen" class="footer-button">
+                    Admin demo
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-wrap footer-bottom">
+        <span>© 2026 CivicConnect · Academic prototype</span>
+        <span>Designed for responsive communities.</span>
+    </div>
+
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="modal-backdrop" id="authModal" hidden>
+
+    <div class="modal">
+
+        <button class="modal-close" data-close>×</button>
+
+        <span class="eyebrow">WELCOME TO CIVICCONNECT</span>
+
+        <h2>
+            Your community,<br>
+            <span>your account.</span>
+        </h2>
+
+        <div class="auth-tabs">
+
+            <button class="auth-tab selected" data-mode="login">
+                Log in
+            </button>
+
+            <button class="auth-tab" data-mode="register">
+                Create account
+            </button>
+
+        </div>
+
+        <form id="authForm">
+
+            <label class="field">
+                Email address
+
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="you@example.com"
+                    required>
+            </label>
+
+            <label class="field" id="nameField" hidden>
+                Full name
+
+                <input
+                    type="text"
+                    id="authName"
+                    placeholder="Your name">
+            </label>
+
+            <label class="field">
+                Password
+
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Enter password"
+                    required>
+            </label>
+
+            <button class="btn btn-primary full-button"
+                    type="submit" id="authSubmit">
+                Log in ↗
+            </button>
+
+            <p class="modal-note" id="authMessage">
+                Demo only. Do not enter a real password.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ADMIN DASHBOARD MODAL -->
+<div class="modal-backdrop" id="adminModal" hidden>
+
+    <div class="modal admin-modal">
+
+        <button class="modal-close" data-close>×</button>
+
+        <span class="eyebrow">DEMO CONTROL CENTRE</span>
+
+        <h2>Admin <span>dashboard.</span></h2>
+
+        <p class="modal-note">
+            Demonstration of complaint status management.
+        </p>
+
+        <div id="adminList" class="admin-list"></div>
+
+    </div>
+
+</div>
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="script.js"></script>
+
+</body>
+</html>
